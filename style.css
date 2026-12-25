@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fa;
+  --surface: #fcfdfe;
+  --blue: #7896b2;
+  --mist: #e3eaf1;
+  --line: #d3dee8;
+  --ink: #34465a;
+  --soft: #5d6f83;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main {
+  max-width: 26rem;
+  margin: auto;
+  padding: 1.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .75rem;
+}
+h1, h2 { font-family: Georgia, "Noto Serif", serif; font-weight: 400; }
+h1 { font-size: 2rem; }
+header p, #latin, #targetText, .haptic, dialog p { color: var(--soft); }
+button, select, input { font: inherit; color: inherit; }
+button, select, input:not([type=checkbox]) {
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+  padding: .5rem 1rem;
+}
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+select { width: 100%; }
+.link { border: 0; background: none; text-decoration: underline; color: var(--soft); }
+.phrase { min-height: 7rem; width: 100%; overflow-wrap: anywhere; display: grid; align-content: center; }
+#meaning { color: var(--soft); font-size: .9rem; font-style: italic; }
+#arabic { font-family: Amiri, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", serif; font-size: 2.25rem; line-height: 1.9; }
+#count { font: 300 5rem/1 Georgia, serif; font-variant-numeric: tabular-nums; }
+progress { width: 100%; height: .35rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: var(--mist); }
+progress::-webkit-progress-bar { background: var(--mist); }
+progress::-webkit-progress-value { background: var(--blue); transition: width .2s; }
+progress::-moz-progress-bar { background: var(--blue); }
+#message { min-height: 1.5rem; }
+#tap {
+  width: min(12rem, 55vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mist);
+  border: .6rem solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 .75rem 2rem rgb(77 109 140 / .14);
+  font-size: 1.25rem;
+  letter-spacing: .15em;
+  user-select: none;
+  transition: transform .1s, background .1s;
+}
+#tap:active, #tap.pressed { transform: scale(.96); background: var(--line); }
+.controls, .row, .presets { display: flex; gap: .5rem; width: 100%; }
+.controls { margin-top: .75rem; }
+.controls button, .row button, .presets button { flex: 1; }
+.haptic { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
+dialog {
+  margin: auto;
+  width: min(22rem, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 1.5rem;
+  text-align: center;
+}
+dialog::backdrop { background: rgb(52 70 90 / .25); }
+dialog > * + * { margin-top: .75rem; }
+dialog label { display: block; }
+dialog input { width: 100%; min-width: 0; }
+.presets { flex-wrap: wrap; }
+.presets .wide { flex-basis: 100%; }
+.presets [aria-pressed=true] { background: var(--mist); border-color: var(--blue); }
+.error { color: #8a4650 !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

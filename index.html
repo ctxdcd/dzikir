@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fa">
+  <meta name="description" content="A quiet, offline dhikr counter.">
+  <title>Dzikir</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dzikir</h1>
+      <p>Take a moment. Remember Allah.</p>
+    </header>
+
+    <label class="sr" for="dhikr">Choose dhikr</label>
+    <select id="dhikr"></select>
+    <button type="button" id="editLabel" class="link" hidden>Edit custom dhikr</button>
+
+    <section class="phrase" aria-label="Selected dhikr">
+      <p id="arabic" lang="ar" dir="rtl"></p>
+      <p id="latin"></p>
+      <p id="meaning"></p>
+    </section>
+
+    <p id="count" aria-live="polite" aria-atomic="true">0</p>
+    <p id="targetText"></p>
+    <progress id="bar" max="1" value="0" aria-label="Progress to target"></progress>
+    <p id="message" role="status"></p>
+
+    <button type="button" id="tap" aria-label="Count one">TAP</button>
+
+    <div class="controls">
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="reset">Reset</button>
+      <button type="button" id="changeTarget">Target</button>
+    </div>
+
+    <label class="haptic"><input type="checkbox" id="haptic"> Vibrate on tap</label>
+  </main>
+
+  <dialog id="targetDialog" aria-labelledby="targetTitle">
+    <h2 id="targetTitle">Choose a target</h2>
+    <p>Your current count stays.</p>
+    <div class="presets">
+      <button type="button" data-target="10">10</button>
+      <button type="button" data-target="33">33</button>
+      <button type="button" data-target="34">34</button>
+      <button type="button" data-target="100">100</button>
+      <button type="button" data-target="0" class="wide">Unlimited</button>
+    </div>
+    <label for="custom">Custom target</label>
+    <div class="row">
+      <input id="custom" type="text" inputmode="numeric" maxlength="7" autocomplete="off">
+      <button type="button" id="setCustom">Set target</button>
+    </div>
+    <p id="customError" class="error" role="alert"></p>
+    <button type="button" class="link" data-close>Cancel</button>
+  </dialog>
+
+  <dialog id="labelDialog" aria-labelledby="labelTitle">
+    <h2 id="labelTitle">Custom dhikr</h2>
+    <label for="label">Name or phrase</label>
+    <input id="label" maxlength="80" dir="auto" autocomplete="off">
+    <p id="labelError" class="error" role="alert"></p>
+    <div class="row">
+      <button type="button" data-close>Cancel</button>
+      <button type="button" id="saveLabel">Save</button>
+    </div>
+  </dialog>
+
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Reset this count?</h2>
+    <p>Only the selected dhikr goes back to zero.</p>
+    <div class="row">
+      <button type="button" data-close>Keep count</button>
+      <button type="button" id="confirmReset">Reset</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
